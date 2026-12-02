@@ -73,7 +73,16 @@ $("#tagline").innerHTML = `<b>${esc(CONFIG.realName)}</b>, known as ${esc(CONFIG
 const mqItems = CONFIG.roles.map(r => `<span>${esc(r)}</span>`).join("");
 $("#marquee").innerHTML = mqItems + mqItems + mqItems;
 $("#aboutNames").innerHTML = `${esc(CONFIG.name)}<br><em>is</em> ${esc(CONFIG.realName)}`;
-if (CONFIG.aboutImage) $("#aboutNames").insertAdjacentHTML("afterend", `<img class="about-img" src="${esc(CONFIG.aboutImage)}" alt="${esc(CONFIG.realName)} performing live" loading="lazy">`);
+if (CONFIG.aboutImage) {
+  $("#aboutNames").insertAdjacentHTML("afterend", `<figure class="portrait" id="portrait">
+    <div class="pframe"><img src="${esc(CONFIG.aboutImage)}" alt="Portrait of ${esc(CONFIG.realName)}" loading="lazy"><span class="haze" aria-hidden="true"></span></div>
+    <figcaption class="mono muted"><span>${esc(CONFIG.realName)}</span><span>${esc(CONFIG.portraitCaption || "")}</span></figcaption></figure>`);
+  const pf = $("#portrait"), fr = pf.querySelector(".pframe");
+  // reveal once on screen; a soft light follows the pointer across the photo
+  if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { pf.classList.add("in"); o.disconnect(); } }), { threshold: .25 }).observe(pf);
+  else pf.classList.add("in");
+  fr.addEventListener("pointermove", e => { const b = fr.getBoundingClientRect(); fr.style.setProperty("--hx", ((e.clientX - b.left) / b.width * 100) + "%"); fr.style.setProperty("--hy", ((e.clientY - b.top) / b.height * 100) + "%"); });
+}
 $("#aboutBig").innerHTML = noOrphan(CONFIG.aboutBig);
 $("#aboutCols").innerHTML = CONFIG.about.map(a => `<div><p class="mono muted" style="margin-bottom:8px">${esc(a.h)}</p><p>${esc(a.p)}</p></div>`).join("");
 $("#mail").textContent = CONFIG.email; $("#mail").href = "mailto:" + CONFIG.email;
@@ -315,6 +324,13 @@ function stopAll(){
 }
 function play(i){
   if (typeof muteLoops === "function") muteLoops(null);
+  // same track with real audio: pause and resume from the same spot
+  if (playing === i && el) {
+    const btn = document.querySelectorAll(".track")[i].querySelector(".pbtn");
+    if (el.paused) { el.play(); btn.innerHTML = PAUSE; btn.setAttribute("aria-label", "Pause " + TRACKS[i].title); }
+    else { el.pause(); btn.innerHTML = PLAY; btn.setAttribute("aria-label", "Play " + TRACKS[i].title); }
+    return;
+  }
   const was = playing; stopAll(); if (was === i) return;
   const t = TRACKS[i], row = document.querySelectorAll(".track")[i];
   playing = i; row.classList.add("playing"); row.querySelector(".pbtn").innerHTML = PAUSE; $("#nowTitle").textContent = t.title;

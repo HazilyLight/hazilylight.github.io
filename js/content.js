@@ -18,7 +18,8 @@ const CONFIG = {
     { label: "Instagram @hazilylight", url: "https://instagram.com/hazilylight" },
     { label: "Spotify — Hazily Light", url: "https://open.spotify.com/search/Hazily%20Light" },
   ],
-  aboutImage: "assets/work/live-bw.jpg",
+  aboutImage: "assets/work/portrait.jpg",
+  portraitCaption: "Amman",
   aboutBig: "Music runs alongside the design. I play guitar, piano and trumpet, and spend a lot of time building textures and sounds from scratch. Most of it, like most of my images, is shaped by cinema.",
   about: [
     { h: "Now", p: "Graphic Designer, NNC — Dubai. Before that, Graphic Designer at APCO Worldwide." },
