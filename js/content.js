@@ -10,7 +10,7 @@
 const CONFIG = {
   name: "Hazily Light",
   realName: "Abood Salahat",
-  kicker: "Abood Salahat — Portfolio 2026 · Amman ↔ Dubai",
+  kicker: "Abood Salahat — Portfolio 2026 · Amman",
   tagline: "Visual designer and art director from Amman, working across the Gulf. Posters, photographs, music as Hazily Light, and visuals in Blender and TouchDesigner. Different tools, one way of seeing: light, texture, haze and the quiet moments in between.",
   roles: ["Art direction", "Branding", "Design", "Posters", "Photography", "Motion & 3D", "Music"],
   email: "hazilylight@gmail.com",
