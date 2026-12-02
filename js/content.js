@@ -20,6 +20,8 @@ const CONFIG = {
     { label: "Sound Design",  to: "sound-design",    color: "#3d8bff" },
   ],
   // the track the Play button in the menu bar starts
+  // the small "Available for" tags in About
+  availableFor: ["Art direction", "Branding", "Design", "Posters", "Photography", "Commercial photography", "Motion & 3D", "Music", "Sound design"],
   ambientTrack: "We Met In The Middle Of The Winter, Yet To Me, You Were The Sun",
   kicker: "Abood Salahat — Portfolio 2026 · Amman",
   tagline: "Visual designer and art director from Amman, working across the Gulf. Posters, photographs, music as HazilyLight, and visuals in Blender and TouchDesigner. Different tools, one way of seeing: light, texture, haze and the quiet moments in between.",
@@ -153,20 +155,3 @@ const SOUND_DESIGN = [
   { title: "Set — Night",   video: "assets/video/sd-all1.mp4" },
 ];
 
-// Each tag links to a section: "g-" + the group name, a sub-section like "g-design--posts", or "sound" / "lab".
-const SERVICES = [
-  { name: "Art direction", text: "Campaign and event identities from one idea: key visuals, colour systems and every panel after.",
-    list: [{ label: "Key visuals", to: "g-art-direction" }, { label: "Event identity", to: "g-art-direction" }, { label: "Colour systems", to: "g-art-direction" }, { label: "Campaigns", to: "g-art-direction" }] },
-  { name: "Branding", text: "Complete brand worlds: name, logo system, colour and type, voice, products, packaging and merch.",
-    list: [{ label: "Logo & marks", to: "g-branding" }, { label: "Colour & type", to: "g-branding" }, { label: "Packaging", to: "g-branding" }, { label: "Merch", to: "g-branding" }] },
-  { name: "Design", text: "Social statics, carousels and illustrated stories for culture, publishing and brands.",
-    list: [{ label: "Posts", to: "g-design--posts" }, { label: "Carousels", to: "g-design--carousels" }, { label: "Illustration", to: "g-design" }, { label: "Agency work", to: "g-design" }] },
-  { name: "Posters", text: "Posters for events, gigs and causes. Made for the wall, not the brief.",
-    list: [{ label: "Event", to: "g-posters" }, { label: "Typographic", to: "g-posters" }, { label: "Self-initiated", to: "g-posters" }, { label: "Print-ready", to: "g-posters" }] },
-  { name: "Photography", text: "Commercial shoots for food, fashion and product, plus black-and-white and colour work of my own.",
-    list: [{ label: "Food", to: "g-photography--commercial" }, { label: "Fashion", to: "g-photography--commercial" }, { label: "Product", to: "g-photography--commercial" }, { label: "Black & white", to: "g-photography--black-white" }, { label: "Colour", to: "g-photography--colour" }] },
-  { name: "Motion & 3D", text: "Generative and audio-reactive visuals in TouchDesigner, 3D loops in Blender, kinetic type in After Effects.",
-    list: [{ label: "TouchDesigner", to: "g-motion-3d" }, { label: "Blender", to: "g-motion-3d" }, { label: "After Effects", to: "g-motion-3d" }] },
-  { name: "Music & sound", text: "Ambient and electronic music, live sets and sound design built from scratch.",
-    list: [{ label: "Live sets", to: "sound" }, { label: "Production", to: "sound" }, { label: "Sound design", to: "sound-design" }, { label: "The EP", to: "sound" }] },
-];

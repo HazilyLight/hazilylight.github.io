@@ -283,3 +283,7 @@ footer{display:flex;justify-content:space-between;padding:24px var(--gutter);bor
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 .contact .phone{font-family:var(--mono);font-size:clamp(14px,1.6vw,18px);letter-spacing:.08em;color:var(--muted);display:inline-block;margin:-12px 0 24px}
 .contact .phone:hover{color:var(--accent)}
+/* About: small "Available for" tags */
+.avail{margin-top:36px;display:flex;flex-direction:column;gap:10px}
+.avail-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.avail-tags li{border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:11px;color:var(--fg)}

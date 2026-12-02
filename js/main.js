@@ -196,14 +196,8 @@ addEventListener("keydown", e => { if (!$("#lb").classList.contains("open")) ret
   if (e.key === "ArrowRight") { if (g && shot < g.length - 1) showShot(shot + 1); else step(1); }
   if (e.key === "ArrowLeft") { if (g && shot > 0) showShot(shot - 1); else step(-1); } });
 
-/* ---------- services ---------- */
-$("#svc").innerHTML = SERVICES.map((s, i) => `
-  <div class="svc-row">
-    <button aria-expanded="false" data-cursor="Open"><span class="mono muted">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s.name)}</h3><span class="plus">+</span></button>
-    <div class="svc-body"><div><div class="in"><span></span><p>${esc(s.text)}</p><ul class="mono">${s.list.map(x => `<li><a href="#${esc(x.to)}" data-jump>${esc(x.label)} ↘</a></li>`).join("")}</ul></div></div></div>
-  </div>`).join("");
-$("#svc").addEventListener("click", e => { const b = e.target.closest(".svc-row>button"); if (!b) return;
-  const row = b.parentElement, open = !row.classList.contains("open"); row.classList.toggle("open", open); b.setAttribute("aria-expanded", open); });
+/* ---------- "Available for" tags in About ---------- */
+$("#availTags").innerHTML = (CONFIG.availableFor || []).map(t => `<li>${esc(t)}</li>`).join("");
 
 /* ---------- sound player ---------- */
 const PLAY = '<svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>', PAUSE = '<svg viewBox="0 0 10 10"><path d="M2 1h2v8H2zM6 1h2v8H6z"/></svg>';

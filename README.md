@@ -9,8 +9,8 @@ with no build step and nothing to install. Open `index.html` in a browser and it
 |---|---|---|
 | `index.html` | Page structure: sections, headings, layout | you add or remove a whole section |
 | `css/style.css` | All colours, fonts, sizes and animations | you change how things look |
-| `js/content.js` | **All the content**: name, bio, projects, photos, tracks, services | you add, remove or rename work (most edits) |
-| `js/main.js` | Behaviour: grids, lightbox, lab, type play, music player, cursor | you change how something works |
+| `js/content.js` | **All the content**: name, bio, projects, photos, tracks | you add, remove or rename work (most edits) |
+| `js/main.js` | Behaviour: grids, lightbox, music player, cursor | you change how something works |
 | `assets/work/` | Portfolio images (design, posters, photography, motion stills) | |
 | `assets/photos/` | Other stills | |
 | `assets/video/` | Videos (MP4) | |
@@ -23,7 +23,7 @@ with no build step and nothing to install. Open `index.html` in a browser and it
 - **Change section order:** reorder `GROUPS`.
 - **Add a track:** put the file in `assets/audio/` and add a line to `TRACKS`.
 - **Add a sound-design loop:** put the MP4 in `assets/video/` and add a line to `SOUND_DESIGN`.
-- **Change what a service tag opens:** edit `to:` in `SERVICES` (`g-` plus the section name, for example `g-photography`).
+- **Change the "Available for" tags in About:** edit `availableFor` in `CONFIG`.
 
 Keep images around 1600–2000 px on the long side and under about 1 MB.
 Every file must stay under 100 MB to go on GitHub.
