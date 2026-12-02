@@ -196,18 +196,6 @@ addEventListener("keydown", e => { if (!$("#lb").classList.contains("open")) ret
   if (e.key === "ArrowRight") { if (g && shot < g.length - 1) showShot(shot + 1); else step(1); }
   if (e.key === "ArrowLeft") { if (g && shot > 0) showShot(shot - 1); else step(-1); } });
 
-/* ---------- type playground ---------- */
-const typeLine = $("#typeLine");
-function setType(word){
-  typeLine.innerHTML = [...(word || CONFIG.name.toUpperCase())].map(c => c === " " ? "<span>&nbsp;</span>" : `<span>${esc(c)}</span>`).join("");
-  proxSets.splice(0, proxSets.length, ...proxSets.filter(s => s.tag !== "type"));
-  proximity([...typeLine.children], { radius: 300, min: { wght: 200, wdth: 75 }, max: { wght: 800, wdth: 100 }, hot: true, tag: "type" });
-}
-setType("");
-$("#typeInput").addEventListener("input", e => setType(e.target.value.toUpperCase()));
-$("#typeOutline").onclick = () => typeLine.classList.toggle("outline");
-$("#typeReset").onclick = () => { $("#typeInput").value = ""; setType(""); typeLine.classList.remove("outline"); };
-
 /* ---------- services ---------- */
 $("#svc").innerHTML = SERVICES.map((s, i) => `
   <div class="svc-row">
