@@ -49,8 +49,7 @@ const GROUPS = [
   { name: "Art direction", text: "Campaign and event identities built from one idea." },
   { name: "Branding",      text: "Whole brands: name, mark, colour, type, voice, product, packaging and space." },
   { name: "Design",        text: "Carousels and posts for culture, publishing and brands, plus agency work.", subs: ["Carousels", "Posts"] },
-  { name: "Photography",   text: "Black & white and colour, 2021–26. Light as a subject; the darkness does the composing.", subs: ["Black & white", "Colour"] },
-  { name: "Commercial",    text: "Food · Fashion · Product. Studio and on-location shoots, lit, styled and retouched in-house." },
+  { name: "Photography",   text: "Black & white, colour and commercial, 2021–26. Light as a subject; the darkness does the composing.", subs: ["Black & white", "Colour", "Commercial"] },
   { name: "Posters",       text: "Made for the wall, not the brief. Self-initiated, 2025–26." },
   { name: "Motion & 3D",   text: "TouchDesigner · Blender · After Effects. Most of it is made to move with sound." },
   { name: "Live",          text: "Live sets as HazilyLight: synths, keys and a laptop." },
@@ -112,14 +111,14 @@ const WORKS = [
   { title: "Day Moon", category: "Photography", sub: "Colour", year: 2026, size: "", image: W + "ph-day-moon.jpg", tools: "Colour", text: "The moon in a clear blue afternoon sky." },
 
   // ---------- Commercial ----------
-  { title: "Gold Boots",    category: "Commercial", year: 2026, size: "tall", image: W + "com-bootgold.jpg", tools: "Fashion", text: "Studio product shot for a footwear label." },
-  { title: "Croquettes",    category: "Commercial", year: 2026, size: "",     image: W + "com-bites.jpg",    tools: "Food", text: "Restaurant menu photography." },
-  { title: "Dinner Table",  category: "Commercial", year: 2026, size: "",     image: W + "com-table.jpg",    tools: "Food", text: "On-location table spread." },
-  { title: "Boxing Gloves", category: "Commercial", year: 2026, size: "wide", image: W + "com-gloves1.jpg",  tools: "Product · sports", text: "Product shoot for a sports brand." },
-  { title: "Linen Label",   category: "Commercial", year: 2026, size: "",     image: W + "com-label.jpg",    tools: "Fashion · detail", text: "Close detail for a clothing label." },
-  { title: "White Dress",   category: "Commercial", year: 2026, size: "",     image: W + "com-dress.jpg",    tools: "Fashion", text: "Studio shot for a fashion label." },
-  { title: "Gloves, Studio",category: "Commercial", year: 2026, size: "",     image: W + "com-gloves2.jpg",  tools: "Product · sports", text: "Clean studio packshot." },
-  { title: "Leather Boots", category: "Commercial", year: 2026, size: "",     image: W + "com-bootbrown.jpg",tools: "Fashion", text: "Lifestyle footwear shot." },
+  { title: "Gold Boots",    category: "Photography", sub: "Commercial", year: 2026, size: "tall", image: W + "com-bootgold.jpg", tools: "Fashion", text: "Studio product shot for a footwear label." },
+  { title: "Croquettes",    category: "Photography", sub: "Commercial", year: 2026, size: "",     image: W + "com-bites.jpg",    tools: "Food", text: "Restaurant menu photography." },
+  { title: "Dinner Table",  category: "Photography", sub: "Commercial", year: 2026, size: "",     image: W + "com-table.jpg",    tools: "Food", text: "On-location table spread." },
+  { title: "Boxing Gloves", category: "Photography", sub: "Commercial", year: 2026, size: "wide", image: W + "com-gloves1.jpg",  tools: "Product · sports", text: "Product shoot for a sports brand." },
+  { title: "Linen Label",   category: "Photography", sub: "Commercial", year: 2026, size: "",     image: W + "com-label.jpg",    tools: "Fashion · detail", text: "Close detail for a clothing label." },
+  { title: "White Dress",   category: "Photography", sub: "Commercial", year: 2026, size: "",     image: W + "com-dress.jpg",    tools: "Fashion", text: "Studio shot for a fashion label." },
+  { title: "Gloves, Studio",category: "Photography", sub: "Commercial", year: 2026, size: "",     image: W + "com-gloves2.jpg",  tools: "Product · sports", text: "Clean studio packshot." },
+  { title: "Leather Boots", category: "Photography", sub: "Commercial", year: 2026, size: "",     image: W + "com-bootbrown.jpg",tools: "Fashion", text: "Lifestyle footwear shot." },
 
   // ---------- Posters ----------
   { title: "Hob Art", category: "Posters", year: 2025, size: "tall", image: W + "p-hobart.jpg", tools: "Event poster · Hobtape", text: "Open call for all artists." },
@@ -130,16 +129,11 @@ const WORKS = [
   { title: "How to Draw a Car", category: "Posters", year: 2026, size: "", image: W + "p-car.jpg", tools: "Self-initiated", text: "Instructions that never quite work." },
   { title: "Untitled", category: "Posters", year: 2026, size: "", image: W + "p-arabic.jpg", tools: "Self-initiated · type", text: "A person is worth their principles, not their money or titles." },
 
-  // ---------- Motion & 3D ----------
+  // ---------- Motion & 3D (as in the portfolio PDF) ----------
   { title: "Be Quiet and Drive", category: "Motion & 3D", year: 2026, size: "wide", image: W + "m-bequiet.jpg", tools: "Blender", text: "A glass guitar turning in the dark. Still from a 3D loop; full reels on @hazilylight." },
-  { title: "Hand Movement", category: "Motion & 3D", year: 2026, size: "wide", video: "assets/video/hand-movement.mp4", tools: "TouchDesigner · hand tracking", text: "Hands drawn as trails of light in real time." },
-  { title: "Pastel Flow", category: "Motion & 3D", year: 2026, size: "wide", video: "assets/video/td-liquid.mp4", tools: "TouchDesigner", text: "Liquid colour folding into itself: a generative feedback loop." },
-  { title: "Veins", category: "Motion & 3D", year: 2026, size: "", video: "assets/video/td-veins.mp4", tools: "TouchDesigner", text: "Orange light spreading through dark blue like veins or rivers seen from above." },
   { title: "Chladni Patterns", category: "Motion & 3D", year: 2026, size: "", image: W + "m-chladni.jpg", tools: "TouchDesigner", text: "Sound made visible: the shapes sand makes on a vibrating plate." },
-  { title: "Point Cloud", category: "Motion & 3D", year: 2026, size: "tall", video: "assets/video/point-cloud.mp4", tools: "TouchDesigner", text: "Images and video turned into a drifting 3D point cloud." },
-  { title: "Loom", category: "Motion & 3D", year: 2026, size: "wide", image: "assets/photos/loom.jpg", tools: "TouchDesigner · MediaPipe", text: "Threads of light you grab with your hands." },
+  { title: "Random Shapes", category: "Motion & 3D", year: 2025, size: "wide", video: "assets/video/td-random-shapes.mp4", tools: "TouchDesigner", text: "Generative type and shape." },
   { title: "Dream", category: "Motion & 3D", year: 2025, size: "", image: W + "m-dream.jpg", tools: "After Effects · kinetic type", text: "I have always had this dream when I was a kid." },
-  { title: "Random Shapes", category: "Motion & 3D", year: 2025, size: "", image: W + "m-shapes.jpg", tools: "TouchDesigner", text: "Generative type and shape." },
   { title: "24-Hour Poster", category: "Motion & 3D", year: 2025, size: "tall", video: "assets/video/blender-24hour.mp4", tools: "Blender", text: "A chrome sphere poster made in a day, animated in Blender." },
   { title: "Fake Exhibition", category: "Motion & 3D", year: 2025, size: "", image: W + "m-exhibition.jpg", tools: "Blender", text: "A gallery that only exists in 3D." },
 
@@ -176,7 +170,7 @@ const SERVICES = [
   { name: "Posters", text: "Posters for events, gigs and causes. Made for the wall, not the brief.",
     list: [{ label: "Event", to: "g-posters" }, { label: "Typographic", to: "g-posters" }, { label: "Self-initiated", to: "g-posters" }, { label: "Print-ready", to: "g-posters" }] },
   { name: "Photography", text: "Commercial shoots for food, fashion and product, plus black-and-white and colour work of my own.",
-    list: [{ label: "Food", to: "g-commercial" }, { label: "Fashion", to: "g-commercial" }, { label: "Product", to: "g-commercial" }, { label: "Black & white", to: "g-photography--black-white" }, { label: "Colour", to: "g-photography--colour" }] },
+    list: [{ label: "Food", to: "g-photography--commercial" }, { label: "Fashion", to: "g-photography--commercial" }, { label: "Product", to: "g-photography--commercial" }, { label: "Black & white", to: "g-photography--black-white" }, { label: "Colour", to: "g-photography--colour" }] },
   { name: "Motion & 3D", text: "Generative and audio-reactive visuals in TouchDesigner, 3D loops in Blender, kinetic type in After Effects.",
     list: [{ label: "TouchDesigner", to: "g-motion-3d" }, { label: "Blender", to: "g-motion-3d" }, { label: "After Effects", to: "g-motion-3d" }] },
   { name: "Music & sound", text: "Ambient and electronic music, live sets and sound design built from scratch.",
