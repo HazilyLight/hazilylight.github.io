@@ -12,7 +12,7 @@ const CONFIG = {
   realName: "Abood Salahat",
   kicker: "Abood Salahat — Portfolio 2026 · Amman ↔ Dubai",
   tagline: "Visual designer and art director from Amman, working across the Gulf. Posters, photographs, music as Hazily Light, and visuals in Blender and TouchDesigner. Different tools, one way of seeing: light, texture, haze and the quiet moments in between.",
-  roles: ["Art direction", "Design", "Posters", "Photography", "Motion & 3D", "Music"],
+  roles: ["Art direction", "Branding", "Design", "Posters", "Photography", "Motion & 3D", "Music"],
   email: "hazilylight@gmail.com",
   socials: [
     { label: "Instagram @hazilylight", url: "https://instagram.com/hazilylight" },
@@ -32,6 +32,7 @@ const CONFIG = {
 // The order of these groups is the order of the sections on the page.
 const GROUPS = [
   { name: "Art direction", text: "Campaign and event identities built from one idea." },
+  { name: "Branding",      text: "Whole brands: name, mark, colour, type, voice, product, packaging and space." },
   { name: "Design",        text: "Statics, carousels and illustrated stories for culture and publishing, plus agency work." },
   { name: "Photography",   text: "Black & white and colour, 2021–26. Light as a subject; the darkness does the composing." },
   { name: "Commercial",    text: "Food · Fashion · Product. Studio and on-location shoots, lit, styled and retouched in-house." },
@@ -41,6 +42,7 @@ const GROUPS = [
 ];
 
 const W = "assets/work/";
+const PS = "assets/work/pedal-slug/";
 const WORKS = [
   // ---------- Art direction ----------
   { title: "Sharjah Entrepreneurship Festival ’27", category: "Art direction", year: 2026, size: "wide", image: W + "sef-kv.jpg",
@@ -48,6 +50,20 @@ const WORKS = [
     tools: "Agency: NNC · Role: Art direction · KV, colour, panels",
     text: "A tenth edition, told in light. The festival’s “10” became a light source: one blurred gradient lighting every key visual, colourway and speaker panel." },
   { title: "The Retro Bridge", category: "Art direction", year: 2025, size: "", image: W + "retro-bridge.jpg", tools: "Agency work · esports concept pitch", text: "Battle of Generations: classic and modern games played side by side. Idea, mechanism and key visual." },
+
+  // ---------- Branding ----------
+  { title: "Pedal Slug — Identity", category: "Branding", year: 2026, size: "wide", image: PS + "ps-01.jpg", gallery: [PS + "ps-01.jpg", PS + "ps-02.jpg", PS + "ps-03.jpg", PS + "ps-04.jpg", PS + "ps-05.jpg", PS + "ps-06.jpg", PS + "ps-07.jpg", PS + "ps-08.jpg", PS + "ps-09.jpg", PS + "ps-10.jpg", PS + "ps-11.jpg", PS + "ps-12.jpg"],
+    tools: "Brand identity · logo system, colour, type, voice", text: "A guitar-pedal and synth store in Amman. Not a store. The store. A slug moves slowly and leaves a trail; great tone does too. Slow tone. Loud trail." },
+  { title: "Pedal Slug — Patterns", category: "Branding", year: 2026, size: "", image: PS + "ps-14.jpg", gallery: [PS + "ps-13.jpg", PS + "ps-14.jpg", PS + "ps-15.jpg"],
+    tools: "Pattern system", text: "Six textures built from the slug's own parts: slime spots, the trail, the knob field, echo rings, the groove checker and the cast." },
+  { title: "The Band — Collection 01", category: "Branding", year: 2026, size: "", image: PS + "ps-19.jpg", gallery: [PS + "ps-16.jpg", PS + "ps-17.jpg", PS + "ps-18.jpg", PS + "ps-19.jpg", PS + "ps-20.jpg", PS + "ps-21.jpg", PS + "ps-22.jpg", PS + "ps-23.jpg"],
+    tools: "Product design · characters", text: "Four pedals, four eras: SLIME fuzz, SALT distortion, TRAIL delay and ANTENNA envelope filter, each with its own character." },
+  { title: "Beyond Guitar", category: "Branding", year: 2026, size: "", image: PS + "ps-24.jpg", gallery: [PS + "ps-24.jpg", PS + "ps-25.jpg", PS + "ps-26.jpg"],
+    tools: "Product range", text: "Anything with a jack gets the slug: a desktop synth effect, sustain and expression pedals, a piano key runner, and numbered editions." },
+  { title: "Merch & Packaging", category: "Branding", year: 2026, size: "wide", image: PS + "ps-29.jpg", gallery: [...[PS + "ps-27.jpg", PS + "ps-28.jpg", PS + "ps-29.jpg", PS + "ps-30.jpg", PS + "ps-31.jpg", PS + "ps-32.jpg", PS + "ps-33.jpg", PS + "ps-34.jpg", PS + "ps-35.jpg", PS + "ps-36.jpg", PS + "ps-37.jpg", PS + "ps-38.jpg", PS + "ps-39.jpg"], PS + "ps-43.jpg"],
+    tools: "Packaging · merch", text: "Boxes, tags, woven cables, picks, capos, bags, tees and an unboxing kit. One pattern per layer, always on asphalt black." },
+  { title: "The Store", category: "Branding", year: 2026, size: "", image: PS + "ps-41.jpg", gallery: [PS + "ps-40.jpg", PS + "ps-41.jpg", PS + "ps-42.jpg", PS + "ps-44.jpg"],
+    tools: "Space · social", text: "A gallery-dark shop: The Wall, The Room, The Bar and The Sessions. Leave a trail." },
 
   // ---------- Design ----------
   { title: "Statics — Culture & Publishing", category: "Design", year: 2026, size: "tall", image: W + "st-writers.jpg",
@@ -136,6 +152,8 @@ const SOUND_DESIGN = [
 const SERVICES = [
   { name: "Art direction", text: "Campaign and event identities from one idea: key visuals, colour systems and every panel after.",
     list: [{ label: "Key visuals", to: "g-art-direction" }, { label: "Event identity", to: "g-art-direction" }, { label: "Colour systems", to: "g-art-direction" }, { label: "Campaigns", to: "g-art-direction" }] },
+  { name: "Branding", text: "Complete brand worlds: name, logo system, colour and type, voice, products, packaging and merch.",
+    list: [{ label: "Logo & marks", to: "g-branding" }, { label: "Colour & type", to: "g-branding" }, { label: "Packaging", to: "g-branding" }, { label: "Merch", to: "g-branding" }] },
   { name: "Design", text: "Social statics, carousels and illustrated stories for culture, publishing and brands.",
     list: [{ label: "Statics", to: "g-design" }, { label: "Carousels", to: "g-design" }, { label: "Illustration", to: "g-design" }, { label: "Agency work", to: "g-design" }] },
   { name: "Posters", text: "Posters for events, gigs and causes. Made for the wall, not the brief.",
