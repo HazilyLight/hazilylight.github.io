@@ -49,7 +49,6 @@ const WORKS = [
     gallery: ["sef-kv", "sef-founders", "sef-scaling", "sef-workshop", "sef-live", "sef-awards", "sef-pitch"].map(n => W + n + ".jpg"),
     tools: "Agency: NNC · Role: Art direction · KV, colour, panels",
     text: "A tenth edition, told in light. The festival’s “10” became a light source: one blurred gradient lighting every key visual, colourway and speaker panel." },
-  { title: "The Retro Bridge", category: "Art direction", year: 2025, size: "", image: W + "retro-bridge.jpg", tools: "Agency work · esports concept pitch", text: "Battle of Generations: classic and modern games played side by side. Idea, mechanism and key visual." },
 
   // ---------- Branding ----------
   { title: "Pedal Slug — Identity", category: "Branding", year: 2026, size: "wide", image: PS + "ps-01.jpg", gallery: [PS + "ps-01.jpg", PS + "ps-02.jpg", PS + "ps-03.jpg", PS + "ps-04.jpg", PS + "ps-05.jpg", PS + "ps-06.jpg", PS + "ps-07.jpg", PS + "ps-08.jpg", PS + "ps-09.jpg", PS + "ps-10.jpg", PS + "ps-11.jpg", PS + "ps-12.jpg"],
