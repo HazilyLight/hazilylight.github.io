@@ -36,10 +36,8 @@ const CONFIG = {
   portraitCaption: "Amman",
   aboutBig: "I’m a designer first: posters, identities and the systems behind them. I like to experiment, with new tools, AI, code and whatever is on the desk, and keep pushing until something feels new. Grain, texture, light and type with room to breathe. Music runs alongside all of it, and most of what I make, image or sound, is shaped by cinema.",
   about: [
-    { h: "Now", p: "Graphic Designer, NNC — Dubai. Before that, Graphic Designer at APCO Worldwide." },
     { h: "Tools", p: "Illustrator, Photoshop, Blender, TouchDesigner, Ableton. ChatGPT, Claude and Magnific in the process." },
-    { h: "Process", p: "Directed by hand, built with machines. AI helps me think faster and test more directions; the taste, the edit and the final call stay human." },
-    { h: "Based", p: "Amman, available across the GCC. Studied Computer Information Systems at the Hashemite University." },
+    { h: "Based", p: "Amman, available across the GCC." },
   ],
   album: { kind: "EP · 2026 · 5 songs", title: "We Met In The Middle Of The Winter, Yet To Me, You Were The Sun", cover: "assets/work/ep-we-met-cover.jpg",
            text: "Two of its songs are in the list above.", url: "https://open.spotify.com/album/0xyijLRaagDoCd6vwJ3Pej", link: "Listen on Spotify" },
