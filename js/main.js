@@ -67,13 +67,14 @@ const h1 = $("#heroName"); h1.setAttribute("aria-label", CONFIG.name);
 h1.innerHTML = CONFIG.name.split(" ").map(word => `<span class="word">${[...word].map((c, i) =>
   `<span class="ch" aria-hidden="true" style="transition-delay:${i * 50}ms">${esc(c)}</span>`).join("")}</span>`).join(" ");
 proximity([...h1.querySelectorAll(".ch")], { radius: 380, color: true });
-$("#tagline").innerHTML = `<b>${esc(CONFIG.realName)}</b>, known as ${esc(CONFIG.name)}. ${esc(CONFIG.tagline)}`;
-$("#roles").innerHTML = CONFIG.roles.map(r => `<span>${esc(r)}</span>`).join("");
+// keep the last two words together so no word sits alone on the final line
+const noOrphan = t => esc(t).replace(/ (\S+)$/, "&nbsp;$1");
+$("#tagline").innerHTML = `<b>${esc(CONFIG.realName)}</b>, known as ${esc(CONFIG.name)}. ${noOrphan(CONFIG.tagline)}`;
 const mqItems = CONFIG.roles.map(r => `<span>${esc(r)}</span>`).join("");
 $("#marquee").innerHTML = mqItems + mqItems + mqItems;
 $("#aboutNames").innerHTML = `${esc(CONFIG.name)}<br><em>is</em> ${esc(CONFIG.realName)}`;
 if (CONFIG.aboutImage) $("#aboutNames").insertAdjacentHTML("afterend", `<img class="about-img" src="${esc(CONFIG.aboutImage)}" alt="${esc(CONFIG.realName)} performing live" loading="lazy">`);
-$("#aboutBig").textContent = CONFIG.aboutBig;
+$("#aboutBig").innerHTML = noOrphan(CONFIG.aboutBig);
 $("#aboutCols").innerHTML = CONFIG.about.map(a => `<div><p class="mono muted" style="margin-bottom:8px">${esc(a.h)}</p><p>${esc(a.p)}</p></div>`).join("");
 $("#mail").textContent = CONFIG.email; $("#mail").href = "mailto:" + CONFIG.email;
 $("#socials").innerHTML = CONFIG.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("") + `<button class="copy mono" id="copy">Copy email</button>`;
