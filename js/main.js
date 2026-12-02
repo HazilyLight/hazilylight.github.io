@@ -105,9 +105,12 @@ function groupGrids(g){
     return `<div class="sub" id="${subId(g, sub)}"><div class="subhead"><h4>${esc(sub)}</h4><span class="mono muted">${list.length}</span></div>${grid(list)}</div>`; }).join("")
     + (rest.length ? grid(rest) : "");
 }
+const isVid = s => /\.(mp4|webm|mov)$/i.test(s);
+const galleryLabel = g => { const v = g.filter(isVid).length, p = g.length - v; return [p ? p + (p === 1 ? " image" : " images") : "", v ? v + (v === 1 ? " video" : " videos") : ""].filter(Boolean).join(" · "); };
+const shotHTML = (s, alt) => isVid(s) ? `<video src="${esc(s)}" controls autoplay loop playsinline></video>` : `<img src="${esc(s)}" alt="${esc(alt)}">`;
 const cardHTML = (w, i) => `
   <article class="card ${esc(w.size || "")}" data-i="${i}" data-cat="${esc(w.category)}" data-cursor="${w.video ? "Watch" : "View"}">
-    <div class="frame">${media(w)}${w.video ? '<span class="badge mono">▶ Video</span>' : w.gallery ? `<span class="badge mono">${w.gallery.length} images</span>` : ""}</div>
+    <div class="frame">${media(w)}${w.video ? '<span class="badge mono">▶ Video</span>' : w.gallery ? `<span class="badge mono">${galleryLabel(w.gallery)}</span>` : ""}</div>
     <div class="cap"><h3>${esc(w.title)}</h3><span class="mono muted">${esc(w.year)}</span></div>
   </article>`;
 $("#groups").innerHTML = cats.map(g => `
@@ -150,11 +153,12 @@ cards.forEach(c => {
 /* ---------- hover flipbook: cards with several images flick through them ---------- */
 if (matchMedia("(hover: hover)").matches && !reduce) cards.forEach(c => {
   const w = WORKS[c.dataset.i], img = c.querySelector(".frame img"); if (!w.gallery || w.gallery.length < 2 || !img) return;
-  const badge = c.querySelector(".badge"), g = w.gallery, cover = img.getAttribute("src"); let k = 0, iv = null;
+  const badge = c.querySelector(".badge"), g = w.gallery.filter(s => !isVid(s)), cover = img.getAttribute("src"); let k = 0, iv = null;
+  if (g.length < 2) return;
   const preload = n => { const s = g[n % g.length]; if (!preload.done[s]) { preload.done[s] = 1; const im = new Image(); im.src = s; } }; preload.done = {};
   c.addEventListener("mouseenter", () => { preload(1); preload(2);
     iv = setInterval(() => { k = (k + 1) % g.length; img.src = g[k]; preload(k + 1); preload(k + 2); if (badge) badge.textContent = (k + 1) + " / " + g.length; }, 450); });
-  c.addEventListener("mouseleave", () => { clearInterval(iv); k = 0; img.src = cover; if (badge) badge.textContent = g.length + " images"; });
+  c.addEventListener("mouseleave", () => { clearInterval(iv); k = 0; img.src = cover; if (badge) badge.textContent = galleryLabel(w.gallery); });
 });
 
 /* ---------- lightbox ---------- */
@@ -164,8 +168,8 @@ function openLB(i){
   cur = i; const w = WORKS[i], m = $("#lbMedia");
   m.classList.toggle("has-gallery", !!w.gallery);
   if (w.gallery) {
-    m.innerHTML = `<div class="lb-main"><img src="${esc(w.gallery[0])}" alt="${esc(w.title)}"></div><div class="lb-thumbs">${w.gallery.map((g, k) =>
-      `<button data-k="${k}" class="${k ? "" : "on"}" aria-label="Image ${k + 1}"><img src="${esc(g)}" alt=""></button>`).join("")}</div>`;
+    m.innerHTML = `<div class="lb-main">${shotHTML(w.gallery[0], w.title)}</div><div class="lb-thumbs">${w.gallery.map((g, k) =>
+      `<button data-k="${k}" class="${k ? "" : "on"}${isVid(g) ? " vid" : ""}" aria-label="${isVid(g) ? "Video" : "Image"} ${k + 1}">${isVid(g) ? `<video src="${esc(g)}" muted playsinline preload="metadata"></video>` : `<img src="${esc(g)}" alt="">`}</button>`).join("")}</div>`;
     m.querySelector(".lb-thumbs").onclick = e => { const b = e.target.closest("button"); if (!b) return; showShot(+b.dataset.k); };
     shot = 0;
   } else m.innerHTML = w.video ? `<video src="${esc(w.video)}" controls autoplay loop playsinline></video>`
@@ -178,7 +182,7 @@ function openLB(i){
 }
 let shot = 0;
 function showShot(k){ const w = WORKS[cur]; if (!w.gallery) return false; shot = (k + w.gallery.length) % w.gallery.length;
-  $("#lbMedia .lb-main img").src = w.gallery[shot];
+  $("#lbMedia .lb-main").innerHTML = shotHTML(w.gallery[shot], w.title);
   document.querySelectorAll(".lb-thumbs button").forEach((b, j) => { b.classList.toggle("on", j === shot); if (j === shot) b.scrollIntoView({ block: "nearest", inline: "center" }); }); return true; }
 function closeLB(){ $("#lb").classList.remove("open"); document.body.style.overflow = ""; $("#lbMedia").innerHTML = ""; }
 function step(d){ const v = visible(), k = v.indexOf(cur); openLB(v[(k + d + v.length) % v.length]); }

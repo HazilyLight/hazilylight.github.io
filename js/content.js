@@ -141,9 +141,8 @@ const WORKS = [
   { title: "Fake Exhibition", category: "Motion & 3D", year: 2025, size: "", image: W + "m-exhibition.jpg", tools: "Blender", text: "A gallery that only exists in 3D." },
 
   // ---------- Live ----------
-  { title: "Mawjaat Arabia 004", category: "Live", year: 2026, size: "wide", image: W + "live-col.jpg", gallery: ["live-col", "live-bw", "live-keys", "live-crowd"].map(n => W + n + ".jpg"),
+  { title: "Mawjaat Arabia 004", category: "Live", year: 2026, size: "wide", image: W + "live-col.jpg", gallery: [...["live-col", "live-bw", "live-keys", "live-crowd"].map(n => W + n + ".jpg"), ...["crowd", "stage", "lights"].map(n => "assets/video/mawjaat-" + n + ".mp4")],
     tools: "Live set as HazilyLight · August 2026", text: "Ambient, electronic and classical-leaning music: experimenting with sound, texture and silence, then performing it live with synths, keys and a laptop. May your soul rest in haze." },
-  { title: "On Stage", category: "Live", year: 2026, size: "", image: W + "live-keys.jpg", tools: "Mawjaat Arabia 004", text: "Keys, light and haze." },
 ];
 
 const COVER = "assets/work/ep-we-met-cover.jpg";
