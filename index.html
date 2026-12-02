@@ -8,7 +8,7 @@
 <!-- Fonts load when online; the site falls back to system fonts when offline. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body>
 
@@ -18,7 +18,7 @@
 <header>
   <a href="#top" class="logo" id="logo">HazilyLight</a>
   <nav class="mono">
-    <a href="#work">Work</a><a href="#synth">Synth</a><a href="#type">Type</a><a href="#sound">Sound</a><a href="#services">Services</a><a href="#contact">Contact</a>
+    <a href="#work">Work</a><a href="#type">Type</a><a href="#sound">Sound</a><a href="#services">Services</a><a href="#contact">Contact</a>
   </nav>
   <div class="hdr-right mono">
     <button class="playbtn" id="hdrPlay" aria-pressed="false" aria-label="Play music" data-cursor="Listen"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="hdrPlayLabel">Play</span></button>
@@ -86,31 +86,6 @@
         <p class="mono muted sketch-note" id="sketchNote"></p>
       </div>
     </div>
-    <div class="synth" id="synth">
-      <div class="sd-head"><h3>Play the <em>synth</em></h3><p class="mono muted">Six voices after the Juno-60. Mouse, touch, or keys Z–M and Q–U.</p></div>
-      <div class="synth-body">
-        <div class="synth-panel">
-          <div class="synth-top">
-            <div class="brand"><b>HL-24</b><span>Polyphonic synthesizer</span></div>
-            <div class="synth-presets" id="synthPresets" aria-label="Presets"></div>
-          </div>
-          <div class="synth-stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="synth-knobs" id="synthKnobs"></div>
-          <div class="synth-switches">
-            <div class="sw"><span>Chorus</span><button data-chorus="0">Off</button><button data-chorus="1">I</button><button data-chorus="2">II</button></div>
-            <div class="sw"><span>Arp</span><button data-arp="off">Off</button><button data-arp="up">Up</button><button data-arp="down">Down</button><button data-arp="updown">U/D</button></div>
-            <div class="sw"><span>Octave</span><button data-oct="-1" aria-label="Octave down">−</button><b id="octVal">0</b><button data-oct="1" aria-label="Octave up">+</button></div>
-          </div>
-          <div class="keys-wrap"><div class="keys" id="keys" aria-label="Keyboard, two octaves"></div></div>
-        </div>
-        <div class="chladni-wrap" id="visWrap">
-          <div class="vis-views" id="visViews" role="tablist" aria-label="Visual"></div>
-          <canvas id="vis" aria-label="Visuals that react to the synth"></canvas>
-          <div class="vis-foot"><p class="chladni-hud mono" id="chHud">play a note</p><button class="vis-full mono" id="visFull">⤢ Full screen</button></div>
-          <p class="mono muted chladni-cap" id="visCap"></p>
-        </div>
-      </div>
-    </div>
     <div class="sd" id="sound-design">
       <div class="sd-head"><h3>Sound <em>design</em></h3><p class="mono muted">Click a loop to hear it</p></div>
       <div class="sd-grid" id="sdGrid"></div>
@@ -158,9 +133,8 @@
 </div>
 <div class="toast mono" id="toast">Copied</div>
 
-<script src="js/content.js?v=16"></script>
-<script src="js/main.js?v=16"></script>
-<script src="js/synth.js?v=16"></script>
+<script src="js/content.js?v=18"></script>
+<script src="js/main.js?v=18"></script>
 
 </body>
 </html>
