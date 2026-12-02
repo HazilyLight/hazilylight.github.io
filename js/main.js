@@ -85,6 +85,7 @@ if (CONFIG.aboutImage) {
 $("#aboutBig").innerHTML = noOrphan(CONFIG.aboutBig);
 $("#aboutCols").innerHTML = CONFIG.about.map(a => `<div><p class="mono muted" style="margin-bottom:8px">${esc(a.h)}</p><p>${esc(a.p)}</p></div>`).join("");
 $("#mail").textContent = CONFIG.email; $("#mail").href = "mailto:" + CONFIG.email;
+if (CONFIG.phone) { const ph = $("#phone"); ph.textContent = CONFIG.phone; ph.href = "tel:" + CONFIG.phone.replace(/[^+0-9]/g, ""); ph.hidden = false; }
 $("#socials").innerHTML = CONFIG.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("") + `<button class="copy mono" id="copy">Copy email</button>`;
 $("#foot").textContent = "© " + new Date().getFullYear() + " " + CONFIG.name + " / " + CONFIG.realName;
 

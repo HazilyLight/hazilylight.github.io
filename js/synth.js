@@ -20,16 +20,6 @@ const PRESETS = {
   Strings: { saw: .9, pulse: .2, sub: 0, cutoff: .46, reso: .05, envAmt: .15, attack: .42, decay: .5, sustain: .9, release: .6, lfoPitch: .04, chorus: 2 },
 };
 const P = { ...INIT, chorus: 1, octave: 0, arp: "off" };
-// panel layout, left to right like the Juno-60
-const SECTIONS = [
-  { t: "Arpeggio", btns: ["arp", [["off", "Off"], ["up", "Up"], ["down", "Down"], ["updown", "U/D"]]], faders: [["arpRate", "Rate"]] },
-  { t: "LFO", faders: [["lfoRate", "Rate"], ["lfoPitch", "Vib"]] },
-  { t: "DCO", faders: [["saw", "Saw"], ["pulse", "Pulse"], ["sub", "Sub"], ["noise", "Noise"]] },
-  { t: "VCF", faders: [["cutoff", "Freq"], ["reso", "Res"], ["envAmt", "Env"], ["lfoFilter", "LFO"]] },
-  { t: "ENV", faders: [["attack", "A"], ["decay", "D"], ["sustain", "S"], ["release", "R"]] },
-  { t: "Chorus", btns: ["chorus", [["0", "Off"], ["1", "I"], ["2", "II"]]] },
-  { t: "VCA", faders: [["volume", "Vol"]] },
-];
 const cutoffHz = () => 60 * Math.pow(2, P.cutoff * 8.2);
 const qOf = () => .7 + P.reso * 17;
 const atk = () => .003 + P.attack * P.attack * 3;
@@ -121,29 +111,33 @@ function setArp(mode){
 }
 function restartArp(){ clearInterval(arpTimer); if (P.arp === "off") return; arpTimer = setInterval(arpTick, 60000 / (70 + P.arpRate * 330) / 2); }
 
-/* ---------- panel: sections, faders, buttons ---------- */
-$("#synthSecs").innerHTML = SECTIONS.map(s => `<div class="jsec"><p class="jt">${esc(s.t)}</p><div class="jrow">
-  ${s.btns ? `<div class="jbtns">${s.btns[1].map(([v, l]) => `<button class="jbtn" data-${s.btns[0]}="${v}"><i class="led" aria-hidden="true"></i><span>${esc(l)}</span></button>`).join("")}</div>` : ""}
-  ${(s.faders || []).map(([k, l]) => `<div class="fader"><div class="ftrack" role="slider" tabindex="0" aria-label="${esc(s.t + " " + l)}" aria-valuemin="0" aria-valuemax="100" data-k="${k}"><i class="fcap"></i></div><span>${esc(l)}</span></div>`).join("")}
-</div></div>`).join("");
+/* ---------- panel: knobs (drag up/down, arrow keys, scroll, double-click to reset) ---------- */
+const KNOBS = [
+  ["DCO", [["saw", "Saw"], ["pulse", "Pulse"], ["sub", "Sub"], ["noise", "Noise"]]],
+  ["VCF", [["cutoff", "Freq"], ["reso", "Res"], ["envAmt", "Env"], ["lfoFilter", "LFO"]]],
+  ["ENV", [["attack", "A"], ["decay", "D"], ["sustain", "S"], ["release", "R"]]],
+  ["LFO", [["lfoRate", "Rate"], ["lfoPitch", "Vib"]]],
+  ["OUT", [["volume", "Vol"], ["arpRate", "Arp rate"]]],
+];
+$("#synthKnobs").innerHTML = KNOBS.map(([g, items]) => `<div class="kgroup"><p class="kg-title">${g}</p><div class="kg-row">${items.map(([k, l]) =>
+  `<div class="knob"><div class="dial" role="slider" tabindex="0" aria-label="${esc(g + " " + l)}" aria-valuemin="0" aria-valuemax="100" data-k="${k}"><i></i></div><span>${esc(l)}</span></div>`).join("")}</div></div>`).join("");
 const setters = {};
-root.querySelectorAll(".ftrack").forEach(tr => {
-  const k = tr.dataset.k;
-  const set = v => { P[k] = Math.min(1, Math.max(0, v)); tr.style.setProperty("--v", P[k]); tr.setAttribute("aria-valuenow", Math.round(P[k] * 100)); apply(k); if (k === "arpRate") restartArp(); };
+root.querySelectorAll(".dial").forEach(dial => {
+  const k = dial.dataset.k;
+  const set = v => { P[k] = Math.min(1, Math.max(0, v)); dial.style.setProperty("--a", (-135 + P[k] * 270) + "deg"); dial.setAttribute("aria-valuenow", Math.round(P[k] * 100)); apply(k); if (k === "arpRate") restartArp(); };
   setters[k] = set; set(P[k]);
-  const fromY = e => { const b = tr.getBoundingClientRect(); return 1 - (e.clientY - b.top - 6) / (b.height - 12); };
-  let drag = false;
-  tr.addEventListener("pointerdown", e => { e.preventDefault(); tr.setPointerCapture(e.pointerId); drag = true; tr.classList.add("moving"); set(fromY(e)); });
-  tr.addEventListener("pointermove", e => { if (drag) set(fromY(e)); });
-  const end = () => { drag = false; tr.classList.remove("moving"); };
-  tr.addEventListener("pointerup", end); tr.addEventListener("pointercancel", end);
-  tr.addEventListener("keydown", e => { const s = e.shiftKey ? .01 : .05;
+  let y0 = null, v0 = 0;
+  dial.addEventListener("pointerdown", e => { e.preventDefault(); dial.setPointerCapture(e.pointerId); y0 = e.clientY; v0 = P[k]; dial.classList.add("turning"); });
+  dial.addEventListener("pointermove", e => { if (y0 != null) set(v0 + (y0 - e.clientY) / 160); });
+  const end = () => { y0 = null; dial.classList.remove("turning"); };
+  dial.addEventListener("pointerup", end); dial.addEventListener("pointercancel", end);
+  dial.addEventListener("keydown", e => { const s = e.shiftKey ? .01 : .05;
     if (e.key === "ArrowUp" || e.key === "ArrowRight") { set(P[k] + s); e.preventDefault(); }
     if (e.key === "ArrowDown" || e.key === "ArrowLeft") { set(P[k] - s); e.preventDefault(); } });
-  tr.addEventListener("dblclick", () => set(INIT[k]));
-  tr.addEventListener("wheel", e => { e.preventDefault(); set(P[k] - e.deltaY / 800); }, { passive: false });
+  dial.addEventListener("dblclick", () => set(INIT[k]));
+  dial.addEventListener("wheel", e => { e.preventDefault(); set(P[k] - e.deltaY / 800); }, { passive: false });
 });
-$("#synthPresets").innerHTML = Object.keys(PRESETS).map((n, i) => `<button class="jpatch" data-preset="${n}"><b>${i + 1}</b><span>${n}</span></button>`).join("");
+$("#synthPresets").innerHTML = Object.keys(PRESETS).map(n => `<button data-preset="${n}">${n}</button>`).join("");
 root.addEventListener("click", e => {
   const p = e.target.closest("[data-preset]");
   if (p) { const v = { ...INIT, chorus: 1, ...PRESETS[p.dataset.preset] }; Object.keys(INIT).forEach(k => setters[k] && setters[k](v[k])); setChorus(v.chorus);

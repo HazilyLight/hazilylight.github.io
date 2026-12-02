@@ -26,6 +26,7 @@ const CONFIG = {
   tagline: "Visual designer and art director from Amman, working across the Gulf. Posters, photographs, music as HazilyLight, and visuals in Blender and TouchDesigner. Different tools, one way of seeing: light, texture, haze and the quiet moments in between.",
   roles: ["Art direction", "Branding", "Design", "Posters", "Photography", "Motion & 3D", "Music"],
   email: "hazilylight@gmail.com",
+  phone: "+962 79 660 9247",
   socials: [
     { label: "Instagram @hazilylight", url: "https://instagram.com/hazilylight" },
     { label: "Spotify — HazilyLight", url: "https://open.spotify.com/search/Hazily%20Light" },
