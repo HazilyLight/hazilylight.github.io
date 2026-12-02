@@ -10,6 +10,18 @@
 const CONFIG = {
   name: "HazilyLight",
   realName: "Abood Salahat",
+  // the rotating "Experienced in ___" line in the hero; "to" is the section it opens
+  experienced: [
+    { label: "Art Direction", to: "g-art-direction", color: "#ff4d1c" },
+    { label: "Branding",      to: "g-branding",      color: "#7a5cff" },
+    { label: "Posters",       to: "g-posters",       color: "#f2a541" },
+    { label: "Photography",   to: "g-photography",   color: "#1fb5a5" },
+    { label: "Motion & 3D",   to: "g-motion-3d",     color: "#ff5fa2" },
+    { label: "Sound Design",  to: "sound-design",    color: "#3d8bff" },
+    { label: "Live Sets",     to: "g-live",          color: "#ff4d1c" },
+  ],
+  // the track the Play button in the menu bar starts
+  ambientTrack: "We Met In The Middle Of The Winter, Yet To Me, You Were The Sun",
   kicker: "Abood Salahat — Portfolio 2026 · Amman",
   tagline: "Visual designer and art director from Amman, working across the Gulf. Posters, photographs, music as HazilyLight, and visuals in Blender and TouchDesigner. Different tools, one way of seeing: light, texture, haze and the quiet moments in between.",
   roles: ["Art direction", "Branding", "Design", "Posters", "Photography", "Motion & 3D", "Music"],

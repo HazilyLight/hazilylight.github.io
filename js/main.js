@@ -66,7 +66,6 @@ $("#heroKicker").textContent = CONFIG.kicker;
 const h1 = $("#heroName"); h1.setAttribute("aria-label", CONFIG.name);
 h1.innerHTML = CONFIG.name.split(" ").map(word => `<span class="word">${[...word].map((c, i) =>
   `<span class="ch" aria-hidden="true" style="transition-delay:${i * 50}ms">${esc(c)}</span>`).join("")}</span>`).join(" ");
-proximity([...h1.querySelectorAll(".ch")], { radius: 380, color: true });
 // keep the last two words together so no word sits alone on the final line
 const noOrphan = t => esc(t).replace(/ (\S+)$/, "&nbsp;$1");
 $("#tagline").innerHTML = `<b>${esc(CONFIG.realName)}</b>, known as ${esc(CONFIG.name)}. ${noOrphan(CONFIG.tagline)}`;
@@ -146,6 +145,16 @@ cards.forEach(c => {
   c.addEventListener("mousemove", e => { const b = f.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
     f.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg)`; });
   c.addEventListener("mouseleave", () => f.style.transform = "");
+});
+
+/* ---------- hover flipbook: cards with several images flick through them ---------- */
+if (matchMedia("(hover: hover)").matches && !reduce) cards.forEach(c => {
+  const w = WORKS[c.dataset.i], img = c.querySelector(".frame img"); if (!w.gallery || w.gallery.length < 2 || !img) return;
+  const badge = c.querySelector(".badge"), g = w.gallery, cover = img.getAttribute("src"); let k = 0, iv = null;
+  const preload = n => { const s = g[n % g.length]; if (!preload.done[s]) { preload.done[s] = 1; const im = new Image(); im.src = s; } }; preload.done = {};
+  c.addEventListener("mouseenter", () => { preload(1); preload(2);
+    iv = setInterval(() => { k = (k + 1) % g.length; img.src = g[k]; preload(k + 1); preload(k + 2); if (badge) badge.textContent = (k + 1) + " / " + g.length; }, 450); });
+  c.addEventListener("mouseleave", () => { clearInterval(iv); k = 0; img.src = cover; if (badge) badge.textContent = g.length + " images"; });
 });
 
 /* ---------- lightbox ---------- */
@@ -343,8 +352,13 @@ $("#tracks").addEventListener("click", e => { const row = e.target.closest(".tra
 $("#prog").addEventListener("click", e => { if (!el || !el.duration) return; const b = e.currentTarget.getBoundingClientRect(); el.currentTime = (e.clientX - b.left) / b.width * el.duration; });
 
 const viz = $("#viz"), vg = viz.getContext("2d"), bins = new Uint8Array(128);
+// the Play button in the menu bar mirrors the player and starts the ambient track
+const hdrPlay = $("#hdrPlay"), hdrLabel = $("#hdrPlayLabel"); let hdrOn = null;
+hdrPlay.addEventListener("click", () => { if (playing >= 0) play(playing); else play(Math.max(0, TRACKS.findIndex(t => t.title === CONFIG.ambientTrack))); });
+function syncHdr(){ const on = playing >= 0 && ((el && !el.paused) || !!synth); if (on === hdrOn) return; hdrOn = on;
+  hdrPlay.classList.toggle("on", on); hdrPlay.setAttribute("aria-pressed", on); hdrLabel.textContent = on ? "Pause" : "Play"; hdrPlay.setAttribute("aria-label", on ? "Pause music" : "Play music"); }
 function drawViz(time){
-  requestAnimationFrame(drawViz);
+  requestAnimationFrame(drawViz); syncHdr();
   const dpr = Math.min(devicePixelRatio || 1, 2), W = viz.clientWidth, H = viz.clientHeight; if (!W) return;
   if (viz.width !== Math.round(W * dpr)) { viz.width = W * dpr; viz.height = H * dpr; }
   vg.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -388,27 +402,72 @@ $("#sdGrid").addEventListener("click", e => { const t = e.target.closest(".sd-ti
 const sdio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; e.isIntersecting && !reduce ? v.play().catch(() => {}) : v.pause(); }), { threshold: .2 });
 sdTiles.forEach(t => sdio.observe(t.querySelector("video")));
 
-/* ---------- hero flow field ---------- */
+/* ---------- hero: particles that gather into the name ---------- */
 const fc = $("#field"), fx = fc.getContext("2d"); let FW, FH, flowParts = [], fm = { x: -999, y: -999 };
 function sizeField(){ const dpr = Math.min(devicePixelRatio || 1, 2); FW = fc.clientWidth; FH = fc.clientHeight; fc.width = FW * dpr; fc.height = FH * dpr; fx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  flowParts = Array.from({ length: Math.min(900, Math.floor(FW * FH / 1400)) }, () => ({ x: Math.random() * FW, y: Math.random() * FH, h: Math.random() })); }
+  const free = Math.min(700, Math.floor(FW * FH / 1800));
+  flowParts = Array.from({ length: free }, () => ({ x: Math.random() * FW, y: Math.random() * FH, h: Math.random(), tx: null }));
+  assignTargets(); }
+// sample the name's letter shapes at the position of the (invisible) h1
+function wordTargets(){
+  const h1 = $("#heroName"), word = h1.querySelector(".word") || h1, r = word.getBoundingClientRect(), b = fc.getBoundingClientRect();
+  if (!r.width) return [];
+  const off = document.createElement("canvas"); off.width = Math.ceil(FW); off.height = Math.ceil(FH); const o = off.getContext("2d");
+  const size = parseFloat(getComputedStyle(h1).fontSize);
+  o.font = `300 ${size}px "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif`; try { o.fontStretch = "condensed"; } catch (e) {}
+  const w = o.measureText(CONFIG.name).width || 1;
+  o.save(); o.translate(r.left - b.left, r.top - b.top + r.height * .8); o.scale(r.width / w, 1); o.fillStyle = "#fff"; o.fillText(CONFIG.name, 0, 0); o.restore();
+  const d = o.getImageData(0, 0, off.width, off.height).data, pts = [], step = Math.max(3, Math.round(size / 64));
+  for (let y = 0; y < off.height; y += step) for (let x = 0; x < off.width; x += step) if (d[(y * off.width + x) * 4 + 3] > 120) pts.push([x, y]);
+  return pts;
+}
+function assignTargets(){
+  flowParts = flowParts.filter(p => !p.word);
+  const pts = wordTargets(), max = FW < 600 ? 1100 : 2800, k = Math.max(1, pts.length / max);
+  for (let n = 0; n < pts.length; n += k) { const [tx, ty] = pts[Math.floor(n)];
+    flowParts.push(reduce ? { x: tx, y: ty, tx, ty, h: Math.random(), word: true } : { x: Math.random() * FW, y: Math.random() * FH, tx, ty, h: Math.random(), word: true }); }
+}
 $("#hero").addEventListener("pointermove", e => { const b = fc.getBoundingClientRect(); fm.x = e.clientX - b.left; fm.y = e.clientY - b.top; });
 $("#hero").addEventListener("pointerleave", () => fm.x = fm.y = -999);
+let flowStart = 0;
 function flow(t){
-  const bg = css("--bg"), acc = css("--accent"), fg = css("--fg");
-  fx.globalAlpha = .08; fx.fillStyle = bg; fx.fillRect(0, 0, FW, FH); fx.globalAlpha = 1;
+  if (!flowStart) flowStart = t;
+  const bg = css("--bg"), acc = css("--accent"), fg = css("--fg"), age = t - flowStart;
+  const pull = Math.min(.09, .012 + age / 2600 * .08);           // the name condenses over ~2.5s
+  fx.globalAlpha = .1; fx.fillStyle = bg; fx.fillRect(0, 0, FW, FH); fx.globalAlpha = 1;
   for (const p of flowParts) {
     const a = Math.sin(p.x * .004 + t * .0002) * 2 + Math.cos(p.y * .005 - t * .00015) * 2;
     let vx = Math.cos(a), vy = Math.sin(a);
     const dx = p.x - fm.x, dy = p.y - fm.y, d2 = dx * dx + dy * dy;
-    if (d2 < 22000) { const f = (22000 - d2) / 22000 * 4; vx += dx / Math.sqrt(d2 + 1) * f; vy += dy / Math.sqrt(d2 + 1) * f; }
-    p.x += vx * 1.2; p.y += vy * 1.2;
-    if (p.x < 0 || p.x > FW || p.y < 0 || p.y > FH) { p.x = Math.random() * FW; p.y = Math.random() * FH; }
-    fx.fillStyle = p.h < .12 ? acc : fg; fx.globalAlpha = p.h < .12 ? .9 : .35; fx.fillRect(p.x, p.y, 1.4, 1.4);
+    if (d2 < 22000) { const f = (22000 - d2) / 22000 * (p.word ? 9 : 4); vx += dx / Math.sqrt(d2 + 1) * f; vy += dy / Math.sqrt(d2 + 1) * f; }
+    if (p.word) {
+      // drift with the field a little, scatter from the cursor, then ease back into the letter
+      p.x += vx * .35 + (p.tx - p.x) * pull; p.y += vy * .35 + (p.ty - p.y) * pull;
+      fx.fillStyle = p.h < .08 ? acc : fg; fx.globalAlpha = p.h < .08 ? .95 : .85; fx.fillRect(p.x, p.y, 2, 2);
+    } else {
+      p.x += vx * 1.2; p.y += vy * 1.2;
+      if (p.x < 0 || p.x > FW || p.y < 0 || p.y > FH) { p.x = Math.random() * FW; p.y = Math.random() * FH; }
+      fx.fillStyle = p.h < .12 ? acc : fg; fx.globalAlpha = p.h < .12 ? .9 : .3; fx.fillRect(p.x, p.y, 1.4, 1.4);
+    }
   }
   fx.globalAlpha = 1;
   if (!reduce) requestAnimationFrame(flow);
 }
+document.fonts && document.fonts.ready.then(() => assignTargets());
+
+/* ---------- "Experienced in ___" ---------- */
+(() => { const EXP = CONFIG.experienced || [], wb = $("#expWord"); if (!EXP.length) { $("#exp").hidden = true; return; }
+  let ei = 0;
+  const show = i => { const e = EXP[i]; wb.textContent = e.label; wb.style.color = e.color; wb.dataset.to = e.to; wb.setAttribute("aria-label", e.label + ": open this section"); };
+  show(0);
+  if (!reduce) setInterval(() => {
+    if (wb.matches(":hover")) return;                     // hold still while the cursor is on it
+    wb.classList.add("out");
+    setTimeout(() => { ei = (ei + 1) % EXP.length; show(ei); wb.classList.remove("out"); wb.classList.add("in-start");
+      requestAnimationFrame(() => requestAnimationFrame(() => wb.classList.remove("in-start"))); }, 360);
+  }, 2400);
+  wb.addEventListener("click", () => jumpTo(wb.dataset.to));
+})();
 
 /* ---------- cursor ---------- */
 const cd = $("#cur"), ring = $("#ring"), lab2 = $("#ringLabel"); let rx = 0, ry = 0;
