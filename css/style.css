@@ -271,8 +271,9 @@ section{padding:clamp(72px,12vw,160px) var(--gutter)}
 .about .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
 @media (max-width:800px){.about{grid-template-columns:1fr}}
 .contact{text-align:center;padding-bottom:60px}
-.contact .mail{display:inline-block;font-family:var(--display);font-variation-settings:"wght" 250,"wdth" 75;font-size:clamp(40px,9vw,140px);line-height:1;margin:28px 0;letter-spacing:-.03em;overflow-wrap:anywhere;transition:color .3s,font-variation-settings .5s}
-.contact .mail:hover{color:var(--accent);font-variation-settings:"wght" 800,"wdth" 100}
+.contact .mail{display:inline;font-family:var(--display);font-variation-settings:"wght" 250,"wdth" 75;font-size:clamp(40px,9vw,140px);line-height:1.1;letter-spacing:-.03em;overflow-wrap:anywhere;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color .3s,background-size .5s cubic-bezier(.7,0,.2,1)}
+.contact .mail-wrap{margin:28px 0}
+.contact .mail:hover,.contact .mail:focus-visible{color:var(--accent);background-size:100% 1px}
 .socials{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;align-items:center}
 .socials a:hover{color:var(--accent)}
 .copy{border:1px solid var(--line);border-radius:99px;padding:8px 14px}
