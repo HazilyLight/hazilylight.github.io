@@ -34,7 +34,7 @@ const CONFIG = {
   ],
   aboutImage: "assets/work/portrait.jpg",
   portraitCaption: "Amman",
-  aboutBig: "Music runs alongside the design. I play guitar, piano and trumpet, and spend a lot of time building textures and sounds from scratch. Most of it, like most of my images, is shaped by cinema.",
+  aboutBig: "I’m a designer first: posters, identities and the systems behind them. I like to experiment, with new tools, AI, code and whatever is on the desk, and keep pushing until something feels new. Grain, texture, light and type with room to breathe. Music runs alongside all of it, and most of what I make, image or sound, is shaped by cinema.",
   about: [
     { h: "Now", p: "Graphic Designer, NNC — Dubai. Before that, Graphic Designer at APCO Worldwide." },
     { h: "Tools", p: "Illustrator, Photoshop, Blender, TouchDesigner, Ableton. ChatGPT, Claude and Magnific in the process." },
