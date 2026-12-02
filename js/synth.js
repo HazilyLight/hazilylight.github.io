@@ -101,7 +101,7 @@ function arpTick(){
   if (P.arp === "up") i = arpStep % notes.length;
   else if (P.arp === "down") i = notes.length - 1 - (arpStep % notes.length);
   else { const cyc = Math.max(1, notes.length * 2 - 2), s = arpStep % cyc; i = s < notes.length ? s : cyc - s; }
-  arpStep++; arpNote = notes[i]; noteOn(arpNote, .8);
+  arpStep++; if (arpStep % 16 === 0) cut(); arpNote = notes[i]; noteOn(arpNote, .8);
 }
 function setArp(mode){
   P.arp = mode; root.querySelectorAll("[data-arp]").forEach(b => b.classList.toggle("on", b.dataset.arp === mode));
@@ -157,7 +157,7 @@ const isBlack = o => [1, 3, 6, 8, 10].includes(o % 12);
   for (let o = 0; o < 24; o++) { const cls = isBlack(o) ? "black" : "white";
     html += `<button class="key ${cls}" data-o="${o}" style="--x:${whites}" aria-label="${NAMES[o % 12]}" tabindex="-1"><span>${KEYMAP[o].toUpperCase()}</span></button>`; if (!isBlack(o)) whites++; }
   kb.innerHTML = html; kb.style.setProperty("--whites", whites); })();
-function press(o){ if (held.has(o)) return; held.add(o); if (P.arp === "off") noteOn(baseMidi() + o); else { init(); if (!arpTimer) restartArp(); } paintKeys(); }
+function press(o){ if (held.has(o)) return; if (!held.size) cut(); held.add(o); if (P.arp === "off") noteOn(baseMidi() + o); else { init(); if (!arpTimer) restartArp(); } paintKeys(); }
 function release(o){ if (!held.delete(o)) return; if (P.arp === "off") noteOff(baseMidi() + o); paintKeys(); }
 function paintKeys(){ const b = baseMidi(); kb.querySelectorAll(".key").forEach(k => { const o = +k.dataset.o; k.classList.toggle("down", held.has(o) || voices.has(b + o)); }); }
 let ptr = null;
@@ -179,11 +179,20 @@ addEventListener("blur", () => { held.clear(); allOff(); paintKeys(); });
    ================================================================= */
 const cv = $("#vis"), g = cv.getContext("2d"), hud = $("#chHud"), visWrap = $("#visWrap");
 const VIEWS = {
+  auto:    { label: "Auto",    cap: "Auto: cuts between the four views by itself, on a new chord, a loud hit, or every few bars of the arpeggiator." },
   stage:   { label: "Stage",   cap: "Black and white stage visuals: every note throws a shape, loud hits flash and glitch." },
   chladni: { label: "Chladni", cap: "Chladni plate: the notes pick the pattern, the sound shakes the sand into its lines." },
   pins:    { label: "Pin art", cap: "Pin wall: each column is a slice of the spectrum, low notes on the left." },
   loom:    { label: "Loom",    cap: "Loom: the threads bend with the waveform you are playing." },
 };
+// Auto mode: which view is on screen, and when it last cut
+let autoView = "stage", lastCut = 0, flashUntil = 0;
+const SCENES = ["stage", "chladni", "pins", "loom"];
+function cut(){
+  if (view !== "auto") return; const now = performance.now(); if (now - lastCut < 1200) return;
+  lastCut = now; const opts = SCENES.filter(v => v !== autoView); autoView = opts[Math.random() * opts.length | 0];
+  flashUntil = now + 90; g.globalAlpha = 1; g.fillStyle = "#000"; g.fillRect(0, 0, CW, CH);
+}
 let view = "stage", CW = 0, CH = 0, DPR = 1, visible = false, fbuf, tbuf, rms = 0, prevRms = 0, pointer = { x: -1, y: -1 };
 $("#visViews").innerHTML = Object.entries(VIEWS).map(([k, v]) => `<button role="tab" data-view="${k}">${v.label}</button>`).join("");
 function setView(v){ view = v; root.querySelectorAll("[data-view]").forEach(b => { const on = b.dataset.view === v; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
@@ -302,11 +311,15 @@ function frame(t){
     let s = 0; for (let i = 0; i < tbuf.length; i += 4) s += tbuf[i] * tbuf[i]; rms = Math.sqrt(s / (tbuf.length / 4));
   }
   const sounding = [...voices.keys()]; if (sounding.length) [n, m] = modeFor(sounding);
-  if (view === "stage") drawStage(t); else if (view === "chladni") drawChladni(); else if (view === "pins") drawPins(t); else drawLoom(t);
-  hud.textContent = (sounding.length ? sounding.map(x => NAMES[x % 12] + (Math.floor(x / 12) - 1)).join(" ") : "play a note") + (view === "chladni" ? `  ·  n=${n} m=${m}` : "");
+  if (view === "auto") { if (rms - prevRms > .09) cut(); else if (sounding.length && t - lastCut > 8000) cut(); }   // loud hit, or a long held passage
+  const v = view === "auto" ? autoView : view;
+  if (v === "stage") drawStage(t); else if (v === "chladni") drawChladni(); else if (v === "pins") drawPins(t); else drawLoom(t);
+  if (t < flashUntil) { g.globalAlpha = .55; g.fillStyle = "#fff"; g.fillRect(0, 0, CW, CH); g.globalAlpha = 1; }
+  hud.textContent = (sounding.length ? sounding.map(x => NAMES[x % 12] + (Math.floor(x / 12) - 1)).join(" ") : "play a note")
+    + (view === "auto" ? `  ·  auto → ${VIEWS[autoView].label}` : "") + (v === "chladni" ? `  ·  n=${n} m=${m}` : "");
 }
 new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(cv);
 new IntersectionObserver(es => { synthInView = es[0].isIntersecting; if (!synthInView) { held.clear(); allOff(); paintKeys(); } }, { threshold: .1 }).observe(root);
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(sizeCv, 200); });
-sizeCv(); setView("stage"); if (!reduce || true) requestAnimationFrame(frame);
+sizeCv(); setView("auto"); if (!reduce || true) requestAnimationFrame(frame);
 })();
