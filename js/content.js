@@ -27,7 +27,8 @@ const CONFIG = {
     { h: "Process", p: "Directed by hand, built with machines. AI helps me think faster and test more directions; the taste, the edit and the final call stay human." },
     { h: "Based", p: "Amman, available across the GCC. Studied Computer Information Systems at the Hashemite University." },
   ],
-  album: { title: "To Be Kind", cover: "assets/work/to-be-kind-cover.jpg", text: "An album of short piano and ambient pieces. Two of them are in the list above." },
+  album: { kind: "EP · 2026 · 5 songs", title: "We Met In The Middle Of The Winter, Yet To Me, You Were The Sun", cover: "assets/work/ep-we-met-cover.jpg",
+           text: "Two of its songs are in the list above.", url: "https://open.spotify.com/album/0xyijLRaagDoCd6vwJ3Pej", link: "Listen on Spotify" },
 };
 
 // The order of these groups is the order of the sections on the page.
@@ -133,13 +134,13 @@ const WORKS = [
   { title: "On Stage", category: "Live", year: 2026, size: "", image: W + "live-keys.jpg", tools: "Mawjaat Arabia 004", text: "Keys, light and haze." },
 ];
 
-const COVER = "assets/work/to-be-kind-cover.jpg";
+const COVER = "assets/work/ep-we-met-cover.jpg";
+const EP = "We Met In The Middle Of The Winter, Yet To Me, You Were The Sun";
 const TRACKS = [
   { title: "Choices",                   type: "Hazily x Abed",       year: 2026, audio: "assets/audio/choices.mp4" },
   { title: "Run",                       type: "Live session",        year: 2026, audio: "assets/audio/run.mp4" },
-  { title: "A Stranger Who Knows Me",   type: "From “To Be Kind”",   year: 2026, audio: "assets/audio/a-stranger-who-knows-me.mp3", cover: COVER, album: "To Be Kind" },
-  { title: "We Met in the Middle of the Winter, Yet to Me, You Were the Sun", type: "From “To Be Kind”", year: 2026, audio: "assets/audio/we-met-in-the-middle-of-the-winter.mp3", cover: COVER, album: "To Be Kind" },
-  { title: "Live Session 01",           type: "Live session",        year: 2026, audio: "assets/audio/live-session-01.mp4" },
+  { title: "A Stranger Who Knows Me",   type: "From the EP",   year: 2026, audio: "assets/audio/a-stranger-who-knows-me.mp3", cover: COVER, album: EP },
+  { title: "We Met In The Middle Of The Winter, Yet To Me, You Were The Sun", type: "From the EP", year: 2026, audio: "assets/audio/we-met-in-the-middle-of-the-winter.mp3", cover: COVER, album: EP },
 ];
 
 const SOUND_DESIGN = [
@@ -165,5 +166,5 @@ const SERVICES = [
   { name: "Motion & 3D", text: "Generative and audio-reactive visuals in TouchDesigner, 3D loops in Blender, kinetic type in After Effects.",
     list: [{ label: "TouchDesigner", to: "g-motion-3d" }, { label: "Blender", to: "g-motion-3d" }, { label: "After Effects", to: "g-motion-3d" }, { label: "Interactive lab", to: "lab" }] },
   { name: "Music & sound", text: "Ambient and electronic music, live sets and sound design built from scratch.",
-    list: [{ label: "Live sets", to: "g-live" }, { label: "Production", to: "sound" }, { label: "Sound design", to: "sound-design" }, { label: "To Be Kind", to: "sound" }] },
+    list: [{ label: "Live sets", to: "g-live" }, { label: "Production", to: "sound" }, { label: "Sound design", to: "sound-design" }, { label: "The EP", to: "sound" }] },
 ];

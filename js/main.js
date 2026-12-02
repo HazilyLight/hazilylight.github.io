@@ -289,7 +289,7 @@ $("#tracks").innerHTML = TRACKS.map((t, i) => `
     <button class="pbtn" aria-label="Play ${esc(t.title)}" data-cursor="Play">${PLAY}</button>
   </li>`).join("");
 if (CONFIG.album) { const al = $("#album"); al.hidden = false;
-  al.innerHTML = `<img src="${esc(CONFIG.album.cover)}" alt="${esc(CONFIG.album.title)} album cover"><div><p class="mono muted">Album</p><p style="font-family:var(--display);font-variation-settings:'wght' 300,'wdth' 75;font-size:32px;line-height:1">${esc(CONFIG.album.title)}</p><p class="muted">${esc(CONFIG.album.text)}</p></div>`; }
+  al.innerHTML = `<img src="${esc(CONFIG.album.cover)}" alt="${esc(CONFIG.album.title)} album cover"><div><p class="mono muted">${esc(CONFIG.album.kind || "Album")}</p><p style="font-family:var(--display);font-variation-settings:'wght' 300,'wdth' 75;font-size:28px;line-height:1.05;text-wrap:balance">${esc(CONFIG.album.title)}</p><p class="muted">${esc(CONFIG.album.text)}${CONFIG.album.url ? ` <a href="${esc(CONFIG.album.url)}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(CONFIG.album.link || "Listen")} ↗</a>` : ""}</p></div>`; }
 const coverImgs = {}; TRACKS.forEach(t => { if (t.cover && !coverImgs[t.cover]) { const im = new Image(); im.src = t.cover; coverImgs[t.cover] = im; } });
 if (TRACKS.some(t => !t.audio)) $("#sketchNote").textContent = "Tracks marked “preview sketch” play a short generated piece until the real audio is added.";
 TRACKS.forEach((t, i) => { if (!t.audio) return; const a = new Audio(); a.preload = "metadata"; a.src = t.audio;
