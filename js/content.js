@@ -8,15 +8,15 @@
    - GROUPS sets the order of the sections in Selected Work
    ===================================================================== */
 const CONFIG = {
-  name: "Hazily Light",
+  name: "HazilyLight",
   realName: "Abood Salahat",
   kicker: "Abood Salahat — Portfolio 2026 · Amman",
-  tagline: "Visual designer and art director from Amman, working across the Gulf. Posters, photographs, music as Hazily Light, and visuals in Blender and TouchDesigner. Different tools, one way of seeing: light, texture, haze and the quiet moments in between.",
+  tagline: "Visual designer and art director from Amman, working across the Gulf. Posters, photographs, music as HazilyLight, and visuals in Blender and TouchDesigner. Different tools, one way of seeing: light, texture, haze and the quiet moments in between.",
   roles: ["Art direction", "Branding", "Design", "Posters", "Photography", "Motion & 3D", "Music"],
   email: "hazilylight@gmail.com",
   socials: [
     { label: "Instagram @hazilylight", url: "https://instagram.com/hazilylight" },
-    { label: "Spotify — Hazily Light", url: "https://open.spotify.com/search/Hazily%20Light" },
+    { label: "Spotify — HazilyLight", url: "https://open.spotify.com/search/Hazily%20Light" },
   ],
   aboutImage: "assets/work/portrait.jpg",
   portraitCaption: "Amman",
@@ -39,7 +39,7 @@ const GROUPS = [
   { name: "Commercial",    text: "Food · Fashion · Product. Studio and on-location shoots, lit, styled and retouched in-house." },
   { name: "Posters",       text: "Made for the wall, not the brief. Self-initiated, 2025–26." },
   { name: "Motion & 3D",   text: "TouchDesigner · Blender · After Effects. Most of it is made to move with sound." },
-  { name: "Live",          text: "Live sets as Hazily Light: synths, keys and a laptop." },
+  { name: "Live",          text: "Live sets as HazilyLight: synths, keys and a laptop." },
 ];
 
 const W = "assets/work/";
@@ -129,7 +129,7 @@ const WORKS = [
 
   // ---------- Live ----------
   { title: "Mawjaat Arabia 004", category: "Live", year: 2026, size: "wide", image: W + "live-col.jpg", gallery: ["live-col", "live-bw", "live-keys", "live-crowd"].map(n => W + n + ".jpg"),
-    tools: "Live set as Hazily Light · August 2026", text: "Ambient, electronic and classical-leaning music: experimenting with sound, texture and silence, then performing it live with synths, keys and a laptop. May your soul rest in haze." },
+    tools: "Live set as HazilyLight · August 2026", text: "Ambient, electronic and classical-leaning music: experimenting with sound, texture and silence, then performing it live with synths, keys and a laptop. May your soul rest in haze." },
   { title: "On Stage", category: "Live", year: 2026, size: "", image: W + "live-keys.jpg", tools: "Mawjaat Arabia 004", text: "Keys, light and haze." },
 ];
 

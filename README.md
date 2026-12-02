@@ -1,6 +1,6 @@
-# Hazily Light — website
+# HazilyLight — website
 
-The portfolio site of Abood Salahat (Hazily Light). It is a plain static site,
+The portfolio site of Abood Salahat (HazilyLight). It is a plain static site,
 with no build step and nothing to install. Open `index.html` in a browser and it works.
 
 ## Folder map
