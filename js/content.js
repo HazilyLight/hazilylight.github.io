@@ -132,7 +132,7 @@ const WORKS = [
   // ---------- Motion & 3D ----------
   { title: "Be Quiet and Drive", category: "Motion & 3D", year: 2026, size: "wide", image: W + "m-bequiet.jpg", tools: "Blender", text: "A glass guitar turning in the dark. Still from a 3D loop; full reels on @hazilylight." },
   { title: "Hand Movement", category: "Motion & 3D", year: 2026, size: "wide", video: "assets/video/hand-movement.mp4", tools: "TouchDesigner · hand tracking", text: "Hands drawn as trails of light in real time." },
-  { title: "Chladni Patterns", category: "Motion & 3D", year: 2026, size: "", image: W + "m-chladni.jpg", tools: "TouchDesigner", text: "Sound made visible: the shapes sand makes on a vibrating plate. Try it live in the lab below." },
+  { title: "Chladni Patterns", category: "Motion & 3D", year: 2026, size: "", image: W + "m-chladni.jpg", tools: "TouchDesigner", text: "Sound made visible: the shapes sand makes on a vibrating plate. Play it live on the synth below." },
   { title: "Point Cloud", category: "Motion & 3D", year: 2026, size: "tall", video: "assets/video/point-cloud.mp4", tools: "TouchDesigner", text: "Images and video turned into a drifting 3D point cloud." },
   { title: "Loom", category: "Motion & 3D", year: 2026, size: "wide", image: "assets/photos/loom.jpg", tools: "TouchDesigner · MediaPipe", text: "Threads of light you grab with your hands." },
   { title: "Dream", category: "Motion & 3D", year: 2025, size: "", image: W + "m-dream.jpg", tools: "After Effects · kinetic type", text: "I have always had this dream when I was a kid." },
@@ -175,7 +175,7 @@ const SERVICES = [
   { name: "Photography", text: "Commercial shoots for food, fashion and product, plus black-and-white and colour work of my own.",
     list: [{ label: "Food", to: "g-commercial" }, { label: "Fashion", to: "g-commercial" }, { label: "Product", to: "g-commercial" }, { label: "Black & white", to: "g-photography--black-white" }, { label: "Colour", to: "g-photography--colour" }] },
   { name: "Motion & 3D", text: "Generative and audio-reactive visuals in TouchDesigner, 3D loops in Blender, kinetic type in After Effects.",
-    list: [{ label: "TouchDesigner", to: "g-motion-3d" }, { label: "Blender", to: "g-motion-3d" }, { label: "After Effects", to: "g-motion-3d" }, { label: "Interactive lab", to: "lab" }] },
+    list: [{ label: "TouchDesigner", to: "g-motion-3d" }, { label: "Blender", to: "g-motion-3d" }, { label: "After Effects", to: "g-motion-3d" }, { label: "Synth & visuals", to: "synth" }] },
   { name: "Music & sound", text: "Ambient and electronic music, live sets and sound design built from scratch.",
     list: [{ label: "Live sets", to: "g-live" }, { label: "Production", to: "sound" }, { label: "Sound design", to: "sound-design" }, { label: "The EP", to: "sound" }] },
 ];

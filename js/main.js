@@ -195,81 +195,6 @@ addEventListener("keydown", e => { if (!$("#lb").classList.contains("open")) ret
   if (e.key === "ArrowRight") { if (g && shot < g.length - 1) showShot(shot + 1); else step(1); }
   if (e.key === "ArrowLeft") { if (g && shot > 0) showShot(shot - 1); else step(-1); } });
 
-/* ---------- audio-visual lab ---------- */
-const lab = $("#labCanvas"), lg = lab.getContext("2d");
-let LW = 0, LH = 0, labMode = "pins", labOn = false, press = 0, pressing = false, lp = { x: -999, y: -999 }, parts = [];
-const MODES = {
-  pins:    { label: "Pin art", hud: ["mode: pin art", "move: push the pins", "hold: deeper + glow"], note: "After my TouchDesigner pin wall" },
-  loom:    { label: "Loom",    hud: ["mode: loom", "move: bend the threads", "hold: grab and pull"], note: "After my Loom piece" },
-  chladni: { label: "Chladni", hud: ["mode: chladni", "move: change the frequency", "hold: shake the plate"], note: "Sand settling on a vibrating plate" },
-};
-$("#labModes").innerHTML = Object.entries(MODES).map(([k, m]) => `<button data-m="${k}" class="${k === labMode ? "on" : ""}">${m.label}</button>`).join("");
-function setMode(m){ labMode = m; document.querySelectorAll("#labModes button").forEach(b => b.classList.toggle("on", b.dataset.m === m));
-  $("#labHud").innerHTML = MODES[m].hud.map(esc).join("<br>"); $("#labNote").textContent = MODES[m].note; lg.clearRect(0, 0, LW, LH); if (m === "chladni") seedSand(); }
-$("#labModes").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
-function sizeLab(){ const dpr = Math.min(devicePixelRatio || 1, 2); LW = lab.clientWidth; LH = lab.clientHeight; lab.width = LW * dpr; lab.height = LH * dpr; lg.setTransform(dpr, 0, 0, dpr, 0, 0); if (labMode === "chladni") seedSand(); }
-function seedSand(){ parts = Array.from({ length: Math.min(9000, Math.floor(LW * LH / 60)) }, () => ({ x: Math.random(), y: Math.random() })); }
-lab.addEventListener("pointermove", e => { const b = lab.getBoundingClientRect(); lp.x = e.clientX - b.left; lp.y = e.clientY - b.top; });
-lab.addEventListener("pointerleave", () => { lp.x = lp.y = -999; pressing = false; });
-lab.addEventListener("pointerdown", e => { pressing = true; const b = lab.getBoundingClientRect(); lp.x = e.clientX - b.left; lp.y = e.clientY - b.top; });
-addEventListener("pointerup", () => pressing = false);
-new IntersectionObserver(es => { labOn = es[0].isIntersecting; }).observe(lab);
-let cn = 3, cm = 5;
-function labFrame(t){
-  requestAnimationFrame(labFrame);
-  if (!labOn) return;
-  press += ((pressing ? 1 : 0) - press) * .08;
-  const G = "61,255,140", hasP = lp.x > -900, px = hasP ? lp.x : LW / 2 + Math.cos(t / 1400) * LW * .25, py = hasP ? lp.y : LH / 2 + Math.sin(t / 1100) * LH * .25;
-  if (labMode === "pins") {
-    lg.fillStyle = "#050605"; lg.fillRect(0, 0, LW, LH);
-    const sp = LW < 600 ? 11 : 13, R = 130 + press * 110;
-    for (let y = sp / 2; y < LH + sp; y += sp) for (let x = sp / 2; x < LW; x += sp) {
-      const d = Math.hypot(x - px, y - py), bump = Math.exp(-(d * d) / (2 * R * R)) * (1 + press * .8);
-      const wave = .12 * (Math.sin(x * .02 + t * .0012) + Math.cos(y * .025 - t * .0009));
-      const h = Math.max(0, bump + wave * .5);
-      const yy = y - h * 26, rad = .8 + h * 2.6;
-      lg.fillStyle = `rgba(${G},${Math.min(1, .16 + h * .9)})`;
-      lg.beginPath(); lg.arc(x, yy, rad, 0, 7); lg.fill();
-    }
-  } else if (labMode === "loom") {
-    lg.fillStyle = "rgba(5,6,5,.35)"; lg.fillRect(0, 0, LW, LH);
-    const N = LW < 600 ? 42 : 72, R = 150 + press * 120;
-    lg.lineWidth = 1.4;
-    for (let i = 0; i <= N; i++) {
-      const x0 = i / N * LW; lg.beginPath();
-      let heat = 0;
-      for (let y = 0; y <= LH; y += 8) {
-        const dy = y - py, dx = x0 - px, fall = Math.exp(-(dy * dy) / (2 * R * R)), side = Math.exp(-(dx * dx) / (2 * (R * 1.1) ** 2));
-        const push = (pressing ? -dx * .85 : Math.sign(dx || 1) * 60) * fall * side * (1 + press);
-        const x = x0 + push + Math.sin(y * .02 + t * .001 + i * .3) * 3;
-        heat = Math.max(heat, fall * side);
-        y ? lg.lineTo(x, y) : lg.moveTo(x, y);
-      }
-      const hc = Math.min(1, heat * 1.6);
-      lg.strokeStyle = `rgb(${Math.round(60 + 195 * hc)},${Math.round(120 - 20 * hc + 40 * (1 - hc))},${Math.round(255 - 160 * hc)})`;
-      lg.shadowColor = lg.strokeStyle; lg.shadowBlur = 6 + hc * 10; lg.stroke();
-    }
-    lg.shadowBlur = 0;
-  } else {
-    lg.fillStyle = "rgba(5,6,5,.6)"; lg.fillRect(0, 0, LW, LH);
-    const idle = Math.floor(t / 6000) % 5;   // without a pointer, step through patterns every 6s
-    const tn = hasP ? 1 + Math.round(px / LW * 6) : [2, 3, 1, 4, 3][idle], tm = hasP ? 1 + Math.round(py / LH * 6) : [5, 7, 4, 6, 2][idle];
-    cn = tn; cm = tm === tn ? tm + 1 : tm;
-    const amp = .025 + press * .06;
-    lg.fillStyle = `rgba(${G},.85)`;
-    for (const p of parts) {
-      const X = p.x * Math.PI, Y = p.y * Math.PI;
-      const f = Math.cos(cn * X) * Math.cos(cm * Y) - Math.cos(cm * X) * Math.cos(cn * Y);
-      const s = Math.abs(f) * amp + .0003;
-      p.x += (Math.random() - .5) * s; p.y += (Math.random() - .5) * s * LW / LH;
-      if (p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) { p.x = Math.random(); p.y = Math.random(); }
-      lg.fillRect(p.x * LW, p.y * LH, 1.3, 1.3);
-    }
-    lg.fillStyle = `rgba(${G},.9)`; lg.font = "11px ui-monospace, monospace"; lg.textAlign = "right";
-    lg.fillText(`n=${cn}  m=${cm}`, LW - 14, 22); lg.textAlign = "left";
-  }
-}
-
 /* ---------- type playground ---------- */
 const typeLine = $("#typeLine");
 function setType(word){
@@ -489,11 +414,11 @@ $("#theme").onclick = () => { theme = theme === "dark" ? "light" : "dark"; apply
 document.addEventListener("click", async e => { if (e.target.id !== "copy") return;
   try { await navigator.clipboard.writeText(CONFIG.email); } catch (err) { location.href = "mailto:" + CONFIG.email; return; }
   const t = $("#toast"); t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); });
-let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { paint(); sizeField(); sizeLab(); }, 200); });
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { paint(); sizeField(); }, 200); });
 
 /* ---------- start ---------- */
-sizeField(); sizeLab(); setMode("pins"); paint();
-requestAnimationFrame(proxTick); requestAnimationFrame(drawViz); requestAnimationFrame(labFrame);
+sizeField(); paint();
+requestAnimationFrame(proxTick); requestAnimationFrame(drawViz);
 let n = 0; const cnt = $("#count");
 const go = () => { $("#loader").classList.add("done"); document.body.classList.add("ready"); requestAnimationFrame(flow); };
 if (reduce) go(); else { const iv = setInterval(() => { n = Math.min(100, n + Math.ceil(Math.random() * 9)); cnt.textContent = n; if (n >= 100) { clearInterval(iv); setTimeout(go, 250); } }, 35); }
