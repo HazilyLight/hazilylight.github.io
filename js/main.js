@@ -86,6 +86,17 @@ const cats = GROUPS.filter(g => WORKS.some(w => w.category === g.name));
 $("#filters").innerHTML = cats.map(g => `<a href="#${slug(g.name)}">${esc(g.name)}<sup>${WORKS.filter(w => w.category === g.name).length}</sup></a>`).join("");
 const media = w => w.video ? `<video src="${esc(w.video)}" muted loop playsinline autoplay preload="metadata"></video>`
   : w.image ? `<img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy">` : `<canvas aria-label="${esc(w.title)}"></canvas>`;
+// a group with "subs" gets one heading and grid per sub-section, in that order
+const subId = (g, sub) => slug(g.name) + "--" + sub.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function groupGrids(g){
+  const items = WORKS.map((w, i) => [w, i]).filter(([w]) => w.category === g.name);
+  const grid = list => `<div class="grid">${list.map(([w, i]) => cardHTML(w, i)).join("")}</div>`;
+  if (!g.subs) return grid(items);
+  const rest = items.filter(([w]) => !g.subs.includes(w.sub));
+  return g.subs.map(sub => { const list = items.filter(([w]) => w.sub === sub); if (!list.length) return "";
+    return `<div class="sub" id="${subId(g, sub)}"><div class="subhead"><h4>${esc(sub)}</h4><span class="mono muted">${list.length}</span></div>${grid(list)}</div>`; }).join("")
+    + (rest.length ? grid(rest) : "");
+}
 const cardHTML = (w, i) => `
   <article class="card ${esc(w.size || "")}" data-i="${i}" data-cat="${esc(w.category)}" data-cursor="${w.video ? "Watch" : "View"}">
     <div class="frame">${media(w)}${w.video ? '<span class="badge mono">▶ Video</span>' : w.gallery ? `<span class="badge mono">${w.gallery.length} images</span>` : ""}</div>
@@ -98,7 +109,7 @@ $("#groups").innerHTML = cats.map(g => `
       <span class="group-thumbs" aria-hidden="true">${WORKS.filter(w => w.category === g.name && w.image).slice(0, 4).map(w => `<img src="${esc(w.image)}" alt="" loading="lazy">`).join("")}</span>
       <span class="plus" aria-hidden="true">+</span>
     </button>
-    <div class="group-body" id="${slug(g.name)}-body"><div><div class="grid">${WORKS.map((w, i) => w.category === g.name ? cardHTML(w, i) : "").join("")}</div></div></div>
+    <div class="group-body" id="${slug(g.name)}-body"><div>${groupGrids(g)}</div></div>
   </div>`).join("");
 // one section open at a time keeps the page short
 function setGroup(el, open){ el.classList.toggle("open", open); el.querySelector(".group-head").setAttribute("aria-expanded", open);
@@ -116,8 +127,8 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 cards.forEach(c => io.observe(c));
 // jump links (section chips and service tags) scroll to a section and flash its title
 function jumpTo(id){ const el = document.getElementById(id); if (!el) return;
-  if (el.classList.contains("group")) openGroup(el);
-  setTimeout(() => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), el.classList.contains("group") ? 320 : 0);
+  const grp = el.closest(".group"); if (grp) openGroup(grp);
+  setTimeout(() => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), grp ? 320 : 0);
   if (el.classList.contains("group")) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1600); } }
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="#g-"], a[data-jump]'); if (!a) return;
   e.preventDefault(); jumpTo(a.getAttribute("href").slice(1)); });
@@ -150,7 +161,7 @@ function openLB(i){
 let shot = 0;
 function showShot(k){ const w = WORKS[cur]; if (!w.gallery) return false; shot = (k + w.gallery.length) % w.gallery.length;
   $("#lbMedia .lb-main img").src = w.gallery[shot];
-  document.querySelectorAll(".lb-thumbs button").forEach((b, j) => b.classList.toggle("on", j === shot)); return true; }
+  document.querySelectorAll(".lb-thumbs button").forEach((b, j) => { b.classList.toggle("on", j === shot); if (j === shot) b.scrollIntoView({ block: "nearest", inline: "center" }); }); return true; }
 function closeLB(){ $("#lb").classList.remove("open"); document.body.style.overflow = ""; $("#lbMedia").innerHTML = ""; }
 function step(d){ const v = visible(), k = v.indexOf(cur); openLB(v[(k + d + v.length) % v.length]); }
 grid.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openLB(+c.dataset.i); });
