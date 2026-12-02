@@ -18,7 +18,6 @@ const CONFIG = {
     { label: "Photography",   to: "g-photography",   color: "#1fb5a5" },
     { label: "Motion & 3D",   to: "g-motion-3d",     color: "#ff5fa2" },
     { label: "Sound Design",  to: "sound-design",    color: "#3d8bff" },
-    { label: "Live Sets",     to: "g-live",          color: "#ff4d1c" },
   ],
   // the track the Play button in the menu bar starts
   ambientTrack: "We Met In The Middle Of The Winter, Yet To Me, You Were The Sun",
@@ -52,7 +51,6 @@ const GROUPS = [
   { name: "Photography",   text: "Black & white, colour and commercial, 2021–26. Light as a subject; the darkness does the composing.", subs: ["Black & white", "Colour", "Commercial"] },
   { name: "Posters",       text: "Made for the wall, not the brief. Self-initiated, 2025–26." },
   { name: "Motion & 3D",   text: "TouchDesigner · Blender · After Effects. Most of it is made to move with sound." },
-  { name: "Live",          text: "Live sets as HazilyLight: synths, keys and a laptop." },
 ];
 
 const W = "assets/work/";
@@ -136,10 +134,6 @@ const WORKS = [
   { title: "Dream", category: "Motion & 3D", year: 2025, size: "", image: W + "m-dream.jpg", tools: "After Effects · kinetic type", text: "I have always had this dream when I was a kid." },
   { title: "24-Hour Poster", category: "Motion & 3D", year: 2025, size: "tall", video: "assets/video/blender-24hour.mp4", tools: "Blender", text: "A chrome sphere poster made in a day, animated in Blender." },
   { title: "Fake Exhibition", category: "Motion & 3D", year: 2025, size: "", image: W + "m-exhibition.jpg", tools: "Blender", text: "A gallery that only exists in 3D." },
-
-  // ---------- Live ----------
-  { title: "Mawjaat Arabia 004", category: "Live", year: 2026, size: "wide", image: W + "live-col.jpg", gallery: [...["live-col", "live-bw", "live-keys", "live-crowd"].map(n => W + n + ".jpg"), ...["crowd", "stage", "lights"].map(n => "assets/video/mawjaat-" + n + ".mp4")],
-    tools: "Live set as HazilyLight · August 2026", text: "Ambient, electronic and classical-leaning music: experimenting with sound, texture and silence, then performing it live with synths, keys and a laptop. May your soul rest in haze." },
 ];
 
 const COVER = "assets/work/ep-we-met-cover.jpg";
@@ -174,5 +168,5 @@ const SERVICES = [
   { name: "Motion & 3D", text: "Generative and audio-reactive visuals in TouchDesigner, 3D loops in Blender, kinetic type in After Effects.",
     list: [{ label: "TouchDesigner", to: "g-motion-3d" }, { label: "Blender", to: "g-motion-3d" }, { label: "After Effects", to: "g-motion-3d" }] },
   { name: "Music & sound", text: "Ambient and electronic music, live sets and sound design built from scratch.",
-    list: [{ label: "Live sets", to: "g-live" }, { label: "Production", to: "sound" }, { label: "Sound design", to: "sound-design" }, { label: "The EP", to: "sound" }] },
+    list: [{ label: "Live sets", to: "sound" }, { label: "Production", to: "sound" }, { label: "Sound design", to: "sound-design" }, { label: "The EP", to: "sound" }] },
 ];
